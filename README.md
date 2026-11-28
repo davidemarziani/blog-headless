@@ -1,16 +1,54 @@
-# React + Vite
+# Headless Blog — React + WordPress
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React single-page app that uses **WordPress as a headless CMS**: posts are fetched from the WordPress REST API and rendered on the client with React Router.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Post list fetched from the WordPress REST API (`/wp-json/wp/v2/posts`)
+- Single post page resolved by slug (`/blog/:slug`)
+- Client-side routing with React Router
+- Loading and error states
+- Configurable API endpoint via environment variable
+- Ready for Netlify deploy (SPA redirects in `public/_redirects`)
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- React Router
+- Vite
+- WordPress REST API
+- ESLint
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+The app reads posts from `https://goonitalia.it/wp-json/wp/v2` by default.
+To use another WordPress site, copy `.env.example` to `.env.local` and change `VITE_WP_API_URL`.
+
+## Scripts
+
+| Command           | Description                      |
+| ----------------- | -------------------------------- |
+| `npm run dev`     | Start the dev server             |
+| `npm run build`   | Build for production in `dist/`  |
+| `npm run preview` | Preview the production build     |
+| `npm run lint`    | Run ESLint                       |
+
+## Project structure
+
+```
+src/
+├── api/wordpress.js      # REST API calls
+├── components/           # Header, PostCard
+├── pages/                # Home, Blog, PostDetail
+├── App.jsx               # Routes
+└── main.jsx              # Entry point
+```
+
+## Notes
+
+Post titles, excerpts and content are rendered as HTML coming from WordPress, so the source site is treated as trusted.

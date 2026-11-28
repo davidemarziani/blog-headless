@@ -14,7 +14,7 @@ function Blog() {
         const postsData = await getPosts();
 
         setPosts(postsData);
-      } catch (err) {
+      } catch {
         setError("Non è stato possibile caricare gli articoli.");
       } finally {
         setLoading(false);

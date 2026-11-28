@@ -16,7 +16,7 @@ function PostDetail() {
         const postData = await getPostBySlug(slug);
 
         setPost(postData);
-      } catch (err) {
+      } catch {
         setError("Non è stato possibile caricare l'articolo.");
       } finally {
         setLoading(false);
