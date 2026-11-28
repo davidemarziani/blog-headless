@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 function Home() {
     return (
         <section className="hero">
@@ -7,9 +9,13 @@ function Home() {
                 <h1 className="page-title">Blog Headless</h1>
 
                 <p className="page-text">
-                    Questo frontend React leggerà gli articoli reali dal sito WordPress
-                    tramite REST API.
+                    Frontend React che legge gli articoli da un sito WordPress
+                    tramite REST API e li mostra con routing lato client.
                 </p>
+
+                <Link className="post-read-more" to="/blog">
+                    Vai al blog →
+                </Link>
             </div>
         </section>
     );
